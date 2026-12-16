@@ -1,0 +1,115 @@
+{
+  "_readme": "リリース・ニュース・製作陣などの中身はこのファイルだけを直す。直したら python3 build.py で5ページを書き出し直す。リリースとニュースは上から新しい順に並べる（その順のまま表示される）。HomeのKVの下には、ニュースの上から4件が出る。",
+
+  "about": {
+    "lead": ["まだ出会っていない音楽。", "まだ知られていない才能。"],
+    "body": [
+      ["まだ出会っていない|音楽。", "まだ知られていない|才能。"],
+      ["FEAT FRIENDS は、|未知の音楽や|クリエイティビティを|発信し、", "新しい出会いを|生み出す|レーベルです。"],
+      ["異なる個性が交わり、|それぞれの音が|シグナルとなって、", "新たな発見や|つながりを|生み出していく。"]
+    ],
+    "_body_readme": "1つの [ ] が1段落、その中の \"...\" が1行（どの幅でもこの位置で改行）。1行に収まらないときは「|」の位置でだけ折り返す。",
+    "visual": "group.jpg",
+    "visual_alt": "FEAT FRIENDSのビジュアル"
+  },
+
+  "releases": [
+    {
+      "code": "FF-04",
+      "title": "わかんないよ〜",
+      "date": "2027.01.20",
+      "status": "配信予定",
+      "jacket": "j4.jpg",
+      "artists": ["Kijibato", "ハマダコウキ", "現実みろ"],
+      "tags": ["#新曲", "#Coming soon"],
+      "new": true,
+      "links": [
+        {"label": "Spotify", "url": ""},
+        {"label": "Apple Music", "url": ""},
+        {"label": "YouTube Music", "url": ""},
+        {"label": "LINE MUSIC", "url": ""}
+      ]
+    },
+    {
+      "code": "FF-03",
+      "title": "我愛你",
+      "date": "2026.11.11",
+      "status": "配信中",
+      "jacket": "j3.jpg",
+      "artists": ["Numao Yuto", "Plastic Fruits", "sayu"],
+      "tags": ["#配信中", "#3rd"],
+      "links": [
+        {"label": "Spotify", "url": ""},
+        {"label": "Apple Music", "url": ""},
+        {"label": "YouTube Music", "url": ""},
+        {"label": "LINE MUSIC", "url": ""}
+      ]
+    },
+    {
+      "code": "FF-02",
+      "title": "もっとギュッとしててね",
+      "date": "2026.10.07",
+      "status": "配信中",
+      "jacket": "j2.jpg",
+      "artists": ["Numao Yuto", "Ganba", "覆水"],
+      "tags": ["#配信中", "#2nd"],
+      "links": [
+        {"label": "Spotify", "url": ""},
+        {"label": "Apple Music", "url": ""},
+        {"label": "YouTube Music", "url": ""},
+        {"label": "LINE MUSIC", "url": ""}
+      ]
+    },
+    {
+      "code": "FF-01",
+      "title": "気づいてよビーーーム!!!",
+      "date": "2026.09",
+      "status": "配信中",
+      "memo": "正確な日付は確認中（memo はページに出ない）",
+      "jacket": "j1.jpg",
+      "artists": ["Kijibato", "瀬名航", "ねんね"],
+      "tags": ["#配信中", "#1st", "#平成ポップ"],
+      "links": [
+        {"label": "Spotify", "url": ""},
+        {"label": "Apple Music", "url": ""},
+        {"label": "YouTube Music", "url": ""},
+        {"label": "LINE MUSIC", "url": ""}
+      ]
+    }
+  ],
+
+  "news": [
+    {"date": "2027.04.25", "tag": "Event", "title": "M3-2027春に出展予定。新しいアルバムを持っていきます。", "label": "M3"},
+    {"date": "2027.02.26", "tag": "Renewal", "title": "FEAT FRIENDSがリニューアル。新しいビジュアルを公開します。", "img": "poster_l.jpg", "new": true},
+    {"date": "2027.01.20", "tag": "Release", "title": "4作目「わかんないよ〜」配信スタート。", "img": "j4.jpg", "url": "release"},
+    {"date": "2026.11.11", "tag": "Release", "title": "第3弾「我愛你」配信スタート。", "img": "j3.jpg", "url": "release"},
+    {"date": "2026.11", "tag": "Store", "title": "これまでのCDをBOOTHで販売中。", "label": "BOOTH", "url": "https://featfriends.booth.pm/"},
+    {"date": "2026.10.07", "tag": "Release", "title": "第2弾「もっとギュッとしててね」配信スタート。", "img": "j2.jpg", "url": "release"},
+    {"date": "2026.09", "tag": "Release", "title": "気づいてよビーーーム!!!、第1弾として配信スタート。", "img": "j1.jpg", "url": "release"}
+  ],
+
+  "producers": [
+    {"name": "Numao Yuto", "x": "https://x.com/DJ_Norts", "role": "Executive producer", "img": "numao.jpg", "pos": "50% 30%",
+     "bio": "広告代理店や制作会社でデジタルマーケティングを経験。自身のレーベルを9年運営してきた経験をもとに、楽曲のコンセプト設計から販促、海外でのイベント展開までを担当。",
+     "tags": ["#プロデュース"]},
+    {"name": "Kijibato", "x": "https://x.com/Kijibato8", "role": "Sound producer", "img": "kijibato.jpg", "pos": "50% 25%",
+     "bio": "作詞・作編曲家。TVアニメ「【推しの子】」の挿入歌「ピーマン体操」がTikTokで大きな話題に。『学園アイドルマスター』『ラブライブ！』などにも楽曲を提供。",
+     "tags": ["#作詞", "#作編曲"]},
+    {"name": "Alicemetix", "x": "https://x.com/Alicemetix", "role": "Sound director", "img": "alicemetix.jpg", "pos": "72% 30%",
+     "bio": "メインコンポーザーとして、作曲とアーティストとのコラボレーションを担当。",
+     "tags": ["#作曲", "#コラボ"]}
+  ],
+
+  "contact": {
+    "lead": "お仕事のご依頼、楽曲のご利用、取材など、FEAT FRIENDSへのお問い合わせは下のフォームからお送りください。内容を確認のうえ、担当よりご連絡します。",
+    "types": ["お仕事の依頼", "楽曲の利用", "取材", "その他"]
+  },
+
+  "sns": [
+    {"label": "X", "url": "https://x.com/FEAT_FRIENDS"},
+    {"label": "Instagram", "url": "https://www.instagram.com/feat_friends/"},
+    {"label": "TikTok", "url": "https://www.tiktok.com/@feat_friends"},
+    {"label": "YouTube", "url": "https://www.youtube.com/channel/UCkkEi022a8MsPyDGV_yoxrw/"},
+    {"label": "BOOTH", "url": "https://featfriends.booth.pm/"}
+  ]
+}

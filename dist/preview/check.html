@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>埋め込みの確認と高さ</title>
+<style>
+body{margin:0;font:14px/1.6 system-ui,sans-serif;background:#eee;color:#111}
+.bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid #ccc}
+.bar button{padding:6px 12px;border:1px solid #999;border-radius:6px;background:#fff;cursor:pointer}.bar button.on{background:#111;color:#fff}
+.wixhead,.wixfoot{background:#fff;padding:18px;text-align:center;color:#888}
+.stage{margin:0 auto;background:#fff}
+iframe{display:block;border:0;width:100%}
+table{border-collapse:collapse;margin-left:auto}td,th{border:1px solid #ccc;padding:2px 8px;text-align:right}
+</style></head><body>
+<div class="bar"><b>ページ</b><span id="pg"></span><b style="margin-left:16px">幅</b><span id="wd"></span><input id="cw" type="number" min="320" max="2560" placeholder="幅を入力" style="width:90px"><span id="info"></span>
+<table id="tb"></table></div>
+<div class="wixhead">（WIXのページ：ここより上はWIX）</div>
+<div class="stage" id="stage"><iframe id="fr" scrolling="no"></iframe></div>
+<div class="wixfoot">（WIXのページ：ここより下はWIX）</div>
+<script>
+/* WIXの「HTML埋め込み」と同じく、枠の中でスクロールしない iframe に入れて表示する。
+   中身の高さ＝WIXで埋め込みに設定する高さ。 */
+const P=['home','about','release','news','contact'],W=[1280,980,375];
+let p=new URLSearchParams(location.search).get('p')||'home',w=+(new URLSearchParams(location.search).get('w')||1280);
+const fr=document.getElementById('fr'),st=document.getElementById('stage');
+const btn=(arr,cur,f,lab)=>arr.map(v=>`<button class="${v==cur?'on':''}" data-v="${v}">${lab?lab(v):v}</button>`).join('');
+const draw=()=>{document.getElementById('pg').innerHTML=btn(P,p);document.getElementById('wd').innerHTML=btn(W,w,0,v=>v+'px');
+document.querySelectorAll('#pg button').forEach(b=>b.onclick=()=>{p=b.dataset.v;load()});
+document.querySelectorAll('#wd button').forEach(b=>b.onclick=()=>{w=+b.dataset.v;load()});document.getElementById('cw').onchange=ev=>{w=+ev.target.value;load()}};
+const measure=()=>{try{const h=fr.contentDocument.documentElement.scrollHeight;fr.style.height=h+'px';document.getElementById('info').textContent=` → 高さ ${h}px`}catch(e){}};
+const load=()=>{draw();history.replaceState(0,'','?p='+p+'&w='+w);st.style.width=w+'px';fr.style.height='800px';fr.src=p+'.html';};
+fr.onload=()=>{measure();setTimeout(measure,800);setTimeout(measure,2000)};
+/* 全ページ・各幅の高さ一覧 */
+(async()=>{const rows=[];for(const pp of P){const r=[pp];for(const ww of [1280,375]){const f=document.createElement('iframe');f.style.cssText=`position:absolute;left:-9999px;width:${ww}px;height:800px`;f.src=pp+'.html';document.body.appendChild(f);await new Promise(o=>f.onload=o);await new Promise(o=>setTimeout(o,1500));r.push(f.contentDocument.documentElement.scrollHeight);f.remove()}rows.push(r)}
+document.getElementById('tb').innerHTML='<tr><th>page</th><th>PC 1280</th><th>SP 375</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')})();
+load();
+</script></body></html>
