@@ -22,6 +22,16 @@
 
 配信リンクは各リリースの `links` の `url` に入れる。製作陣のXは `producers` の `x` に入れる（空ならボタンは出ない）。URLが1つもない曲は「配信リンクは準備中です」と出る。
 
+## 仮サイト（GitHub Pages）
+
+https://numao-feat.github.io/featfriends-preview/ （リポジトリ：numao-feat/featfriends-preview、Public。検索エンジンには載らない設定）
+
+更新するときは、`python3 build.py` のあと次を実行する（1〜2分で反映）。
+
+```bash
+git add -A && git commit -m "更新" && git push
+```
+
 ## 確認のしかた
 
 ```bash
